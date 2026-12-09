@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>DapurKu — ide masak dari bahan di rumah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="DapurKu beranda"><span class="brand-mark">d</span><span>Dapur<span class="brand-accent">Ku</span></span></a>
+  </header>
+
+  <main class="page-shell">
+    <section class="workspace" id="workspace">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">🍳 IDE MASAK DARI DAPURMU</p>
+          <h1>Hari ini masak<br class="mobile-break"> <span>apa, ya?</span></h1>
+          <p class="intro-copy">Pilih bahan yang tersedia, tentukan cara masak, dan biar kami bantu menyusun menu.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true"><span>🥘</span><span>🥄</span><span>🌿</span><b>✳</b></div>
+      </div>
+
+      <div class="workspace-actions">
+        <button class="button button-outline" id="saved-open" type="button">♡ Resep tersimpan <span id="saved-count">0</span></button>
+      </div>
+      <section class="saved-panel panel hidden" id="saved-panel" aria-labelledby="saved-heading">
+        <div class="saved-panel-heading">
+          <div><p class="eyebrow">KOLEKSI DAPURMU</p><h2 id="saved-heading">Resep tersimpan</h2></div>
+          <button class="button button-outline button-small" id="saved-close" type="button">Tutup</button>
+        </div>
+        <p class="form-error saved-error" id="saved-error" role="alert"></p>
+        <div id="saved-list"></div>
+      </section>
+
+      <div class="recipe-layout">
+        <section class="recipe-form panel" aria-label="Pilihan resep">
+          <div class="section-heading"><span class="step-number">01</span><div><h2>Bahan yang tersedia</h2><p class="muted">Pilih beberapa bahan utama di rumah.</p></div></div>
+          <div class="ingredient-entry">
+            <label class="sr-only" for="ig">Tambah bahan</label>
+            <input id="ig" placeholder="Misalnya: ayam, tahu, bayam..." maxlength="40">
+            <button id="addi" class="button button-primary" type="button">Tambah</button>
+          </div>
+          <div class="ingredient-tags" id="tags" aria-live="polite"></div>
+          <p class="field-caption">Bahan populer</p>
+          <div class="suggestions" id="sug"></div>
+
+          <div class="section-heading section-spaced"><span class="step-number">02</span><div><h2>Bumbu & saus yang tersedia</h2><p class="muted">Pilih yang memang ada di rumah. AI akan memakai pilihan ini.</p></div></div>
+          <div class="ingredient-entry">
+            <label class="sr-only" for="bumbu-input">Tambah bumbu atau saus yang tersedia</label>
+            <input id="bumbu-input" placeholder="Tambah bumbu, misalnya bawang putih..." maxlength="40">
+            <button id="bumbu-add" class="button button-outline" type="button">Tambah</button>
+          </div>
+          <div class="ingredient-tags" id="bumbu-tags" aria-live="polite"></div>
+          <p class="field-caption">Pilih bumbu & saus yang ada</p>
+          <div class="suggestions" id="bumbu-sug"></div>
+
+          <div class="section-heading section-spaced"><span class="step-number">03</span><div><h2>Pilih cara memasak</h2><p class="muted">Cara pilihan untuk lauk utama; pendamping boleh berbeda.</p></div></div>
+          <div class="method-grid" id="meth" role="group" aria-label="Cara memasak"></div>
+
+          <div class="section-heading section-spaced"><span class="step-number">04</span><div><h2>Jumlah hidangan</h2><p class="muted">Tentukan sendiri banyaknya menu dalam satu paket.</p></div></div>
+          <div class="menu-count-control">
+            <button type="button" id="menu-minus" aria-label="Kurangi jumlah hidangan">−</button>
+            <label class="sr-only" for="jumlah-menu">Jumlah hidangan</label>
+            <input id="jumlah-menu" type="number" min="1" value="2" inputmode="numeric">
+            <button type="button" id="menu-plus" aria-label="Tambah jumlah hidangan">+</button>
+            <span>hidangan</span>
+          </div>
+          <p class="menu-count-note">Bebas pilih jumlahnya. Paket yang sangat banyak mungkin melewati batas respons AI.</p>
+
+          <div class="section-heading section-spaced"><span class="step-number">05</span><div><h2>Atur porsi & selera</h2><p class="muted">Takaran tiap hidangan disesuaikan untuk porsi ini.</p></div></div>
+          <div class="settings-row">
+            <label for="porsi">Jumlah porsi</label>
+            <div class="serving-control"><button type="button" id="porsi-minus" aria-label="Kurangi porsi">−</button><input id="porsi" type="number" min="1" max="20" value="2" inputmode="numeric"><button type="button" id="porsi-plus" aria-label="Tambah porsi">+</button></div>
+          </div>
+          <p class="field-caption">Preferensi (opsional)</p>
+          <div class="preferences" id="pref"></div>
+          <p class="form-error" id="err" role="alert"></p>
+          <button id="find" class="button button-primary button-wide find-button" type="button"><span>✨</span> Buat paket menu</button>
+          <p class="ai-note">Estimasi gizi dibuat AI dan bukan pengganti saran ahli gizi.</p>
+        </section>
+
+        <section class="results-column" aria-live="polite">
+          <div class="results-placeholder" id="empty-results">
+            <div class="placeholder-icon">🍳</div>
+            <h2>Paket menu akan muncul di sini</h2>
+            <p>Tambahkan bahan dan pilih jumlah hidangan untuk mulai meracik menu.</p>
+            <div class="placeholder-tip"><span>💡</span> Coba kombinasikan bahan utama dengan sayuran supaya menunya makin seimbang.</div>
+          </div>
+          <div id="res"></div>
+        </section>
+      </div>
+      <section class="chatbot-panel panel hidden" id="chatbot" role="dialog" aria-labelledby="chatbot-heading" aria-modal="false">
+        <div class="chatbot-header">
+          <div class="chatbot-avatar" aria-hidden="true">👩‍🍳</div>
+          <div>
+            <p class="eyebrow">TEMAN MASAKMU</p>
+            <h2 id="chatbot-heading">Teman Dapur AI</h2>
+            <p class="muted">Tanya resep, pengganti bahan, atau tips memasak.</p>
+          </div>
+          <div class="chatbot-actions">
+            <button class="button button-outline button-small chat-reset" id="chat-reset" type="button">Hapus obrolan</button>
+            <button class="chat-close" id="chat-close" type="button" aria-label="Tutup chatbot">×</button>
+          </div>
+        </div>
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions">
+          <div class="chat-bubble assistant">
+            <span>Teman Dapur AI</span>
+            <p>Halo! Ada yang ingin kamu tanyakan soal masak hari ini? Aku bisa bantu menyesuaikan resep dengan bahan yang kamu punya.</p>
+          </div>
+        </div>
+        <div class="chat-suggestions" aria-label="Contoh pertanyaan">
+          <button class="chat-suggestion" type="button" data-chat-suggestion="Apa pengganti kecap manis?">Pengganti bahan</button>
+          <button class="chat-suggestion" type="button" data-chat-suggestion="Bagaimana cara memasak ayam supaya matang dan tetap juicy?">Tips memasak ayam</button>
+          <button class="chat-suggestion" type="button" data-chat-suggestion="Bantu sesuaikan resep jadi tidak pedas.">Ubah tingkat pedas</button>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <label class="sr-only" for="chat-input">Tulis pertanyaan untuk Teman Dapur AI</label>
+          <textarea id="chat-input" rows="1" maxlength="1000" placeholder="Tulis pertanyaanmu..." required></textarea>
+          <button class="button button-primary" id="chat-send" type="submit">Kirim</button>
+        </form>
+        <p class="chat-status" id="chat-status" role="status"></p>
+        <p class="chat-disclaimer">Jawaban AI bisa keliru. Pastikan keamanan dan kematangan makanan sebelum disajikan.</p>
+      </section>
+      <button class="chat-toggle" id="chat-toggle" type="button" aria-label="Buka chatbot Teman Dapur AI" aria-controls="chatbot" aria-expanded="false">
+        <span aria-hidden="true">💬</span><span id="chat-toggle-label">Tanya AI</span>
+      </button>
+      <footer class="page-footer">Dibuat dengan <span>♥</span> untuk dapur yang penuh cerita.</footer>
+    </section>
+  </main>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
