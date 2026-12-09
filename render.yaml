@@ -11,3 +11,5 @@ services:
         value: openrouter/free
       - key: FLASK_DEBUG
         value: "0"
+      - key: SESSION_COOKIE_SECURE
+        value: "1"

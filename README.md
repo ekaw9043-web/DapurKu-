@@ -73,3 +73,19 @@ Impor repository GitHub ini sebagai proyek Flask di Vercel. Sebelum deploy, tamb
 memiliki batas pemakaian dan ketersediaan yang berubah. Setelah mengubah environment
 variable, lakukan redeploy. Aset frontend disajikan dari `public/static/`, sedangkan
 Flask tetap menyajikannya di `/static/` saat dijalankan lokal.
+
+## Login dan konfigurasi rahasia
+
+Aplikasi memakai satu login tanpa database; semua halaman dan endpoint API dilindungi
+oleh sesi cookie Flask. Atur `APP_USERNAME`, `APP_PASSWORD_HASH`, dan `SECRET_KEY`
+sebagai environment variable di Vercel (atau `.env` lokal). Buat hash sandi tanpa
+menampilkan sandi di terminal dengan:
+
+```bash
+python -c "from getpass import getpass; from werkzeug.security import generate_password_hash; print(generate_password_hash(getpass()))"
+```
+
+Buat `SECRET_KEY` dengan `python -c "import secrets; print(secrets.token_hex(32))"`.
+Jangan simpan nilai hash atau secret key ke Git. Buat sandi baru, jangan gunakan ulang
+sandi yang pernah dibagikan di percakapan. Jika konfigurasi login belum diisi, aplikasi
+menolak akses dan menampilkan bahwa login belum dikonfigurasi.
