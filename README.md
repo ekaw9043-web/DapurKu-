@@ -41,7 +41,7 @@ Aplikasi web responsif yang merekomendasikan resep dari **bahan yang ada di ruma
 | Bahasa | Python 3, JavaScript (ES6+), HTML5, CSS3 |
 | Backend | Flask (berjalan 100% *stateless* sebagai *API proxy* ringan) |
 | Provider AI | [OpenRouter](https://openrouter.ai) (OpenAI-compatible Chat Completions API) |
-| Model AI Gratis (Default) | `openrouter/free` (alternatif: `meta-llama/llama-3.3-70b-instruct:free`, `google/gemma-3-27b-it:free`) |
+| Model AI Gratis (Default) | `openrouter/free` |
 | Library Python | `flask`, `requests`, `python-dotenv` |
 | Penyimpanan Data | `localStorage` browser (tanpa koneksi ke database eksternal apa pun) |
 
@@ -68,7 +68,8 @@ flowchart LR
 
 Impor repository GitHub ini sebagai proyek Flask di Vercel. Sebelum deploy, tambahkan
 `OPENROUTER_API_KEY` di **Project Settings → Environment Variables**. Jangan unggah
-`.env` atau menaruh API key di frontend. `OPENROUTER_MODEL` bersifat opsional dan
-default-nya `openrouter/auto`; gunakan `FLASK_DEBUG=0` untuk production. Setelah
-mengubah environment variable, lakukan redeploy. Aset frontend disajikan dari
-`public/static/`, sedangkan Flask tetap menyajikannya di `/static/` saat dijalankan lokal.
+`.env` atau menaruh API key di frontend. Model default `OPENROUTER_MODEL` adalah
+`openrouter/free`; gunakan `FLASK_DEBUG=0` untuk production. Model gratis dapat
+memiliki batas pemakaian dan ketersediaan yang berubah. Setelah mengubah environment
+variable, lakukan redeploy. Aset frontend disajikan dari `public/static/`, sedangkan
+Flask tetap menyajikannya di `/static/` saat dijalankan lokal.

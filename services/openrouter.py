@@ -29,7 +29,7 @@ def minta_jawaban(messages):
                 "X-Title": "DapurKu AI",
             },
             json={
-                "model": os.getenv("OPENROUTER_MODEL", "openrouter/auto"),
+                "model": os.getenv("OPENROUTER_MODEL", "openrouter/free"),
                 "messages": messages,
                 "temperature": 0.7,
             },
